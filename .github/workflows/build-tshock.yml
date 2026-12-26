@@ -28,6 +28,16 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Get Version
+        id: get_version
+        run: |
+          VERSION="${GITHUB_REF#refs/tags/tshock-}"
+          if [ "$VERSION" = "$GITHUB_REF" ]; then
+            echo "::error::This workflow must run from a tshock-* tag"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tshock_version=v$VERSION" >> "$GITHUB_OUTPUT"
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
@@ -35,9 +45,11 @@ jobs:
           file: tshock/Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
+          build-args: |
+            TSHOCKVERSION=${{ steps.get_version.outputs.tshock_version }}
           tags: |
             ghcr.io/${{ github.repository }}:latest
             ghcr.io/${{ github.repository }}:tshock-latest
-            ghcr.io/${{ github.repository }}:tshock-6.3.0
+            ghcr.io/${{ github.repository }}:tshock-${{ steps.get_version.outputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
