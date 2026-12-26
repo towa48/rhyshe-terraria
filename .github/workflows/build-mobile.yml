@@ -1,9 +1,6 @@
 name: Build Mobile
 
 on:
-  push:
-    tags:
-      - mobile-*
   workflow_dispatch:
 
 jobs:

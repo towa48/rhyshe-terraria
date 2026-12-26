@@ -1,9 +1,6 @@
 name: Build Vanilla
 
-on:  
-  push:
-    tags:
-      - vanilla-*
+on:
   workflow_dispatch:
 
 jobs:
