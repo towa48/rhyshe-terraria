@@ -34,7 +34,11 @@ RUN set -eux; \
     else \
         RELEASE_URL="https://api.github.com/repos/towa48/TShock/releases/tags/$TSHOCKVERSION"; \
     fi; \
-    TSHOCKURL=$(curl -s $RELEASE_URL | grep browser_download_url | grep "linux-$arch_suffix-Release.zip" | cut -d '"' -f 4); \
+    TSHOCKURL=$(curl -fsSL "$RELEASE_URL" | grep -o "https://[^\" ]*linux-${arch_suffix}-Release\\.zip" | head -n 1); \
+    if [ -z "$TSHOCKURL" ]; then \
+      echo >&2 "error: no TShock release asset found for '$arch_suffix'."; \
+      exit 1; \
+    fi; \
     TSHOCKZIP=$(basename $TSHOCKURL); \
     curl -L -o "/$TSHOCKZIP" "$TSHOCKURL"; \
     unzip "$TSHOCKZIP" -d "/tshock"; \
