@@ -2,7 +2,7 @@ ARG DOTNETRUNTIME_VERSION=9.0
 FROM alpine:3.23 AS base
 
 # Available environment variables:
-# TSHOCKVERSION="v6.2.1"
+# TSHOCKVERSION="v6.3.0"
 # WORLD_FILENAME="world.wld"
 # CONFIGPATH="/tshock/config"
 # LOGPATH="/tshock/logs"
@@ -13,12 +13,12 @@ RUN apk add --no-cache \
 # add the bootstrap file
 COPY bootstrap.sh /tshock/bootstrap.sh
 
-ENV TSHOCKVERSION=v6.2.1
+ENV TSHOCKVERSION=v6.3.0
 
 # Download and unpack TShock
 
-# x86_64:   https://github.com/Pryaxis/TShock/releases/download/v6.2.1/TShock-6.2.1-for-Terraria-1.4.5.8-linux-x64-Release.zip
-# aarch64:  https://github.com/Pryaxis/TShock/releases/download/v6.2.1/TShock-6.2.1-for-Terraria-1.4.5.8-linux-arm64-Release.zip
+# x86_64:   https://github.com/towa48/TShock/releases/download/v6.3.0/TShock-6.3.0-for-Terraria-1.4.6.2-linux-x64-Release.zip
+# aarch64:  https://github.com/towa48/TShock/releases/download/v6.3.0/TShock-6.3.0-for-Terraria-1.4.6.2-linux-arm64-Release.zip
 RUN set -eux; \
     arch="$(apk --print-arch)"; \
     case "$arch" in \
@@ -31,9 +31,9 @@ RUN set -eux; \
     esac; \
     # Get the asset list from GitHub API
     if [ "${TSHOCKVERSION}" = "latest" ]; then \
-        RELEASE_URL="https://api.github.com/repos/Pryaxis/TShock/releases/latest"; \
+        RELEASE_URL="https://api.github.com/repos/towa48/TShock/releases/latest"; \
     else \
-        RELEASE_URL="https://api.github.com/repos/Pryaxis/TShock/releases/tags/$TSHOCKVERSION"; \
+        RELEASE_URL="https://api.github.com/repos/towa48/TShock/releases/tags/$TSHOCKVERSION"; \
     fi; \
     TSHOCKURL=$(curl -s $RELEASE_URL | grep browser_download_url | grep "linux-$arch_suffix-Release.zip" | cut -d '"' -f 4); \
     TSHOCKZIP=$(basename $TSHOCKURL); \
