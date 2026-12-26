@@ -42,7 +42,6 @@ RUN set -eux; \
     TSHOCKZIP=$(basename $TSHOCKURL); \
     curl -L -o "/$TSHOCKZIP" "$TSHOCKURL"; \
     unzip "$TSHOCKZIP" -d "/tshock"; \
-    tar -xvf "/tshock/"*.tar -C "/tshock"; \
     rm "$TSHOCKZIP"; \
     chmod +x "/tshock/TShock.Server"; \
     # add executable perm to bootstrap
