@@ -56,7 +56,7 @@ LABEL org.opencontainers.image.documentation="Dockerfile for Terraria"
 LABEL org.opencontainers.image.source="https://github.com/ryansheehan/terraria/blob/master/tshock/Dockerfile"
 
 # documenting ports
-EXPOSE 7777 7878
+EXPOSE 7777/tcp 7777/udp 7878/tcp
 
 # env used in the bootstrap
 ENV CONFIGPATH=/root/.local/share/Terraria/Worlds
