@@ -73,8 +73,8 @@ RUN apt-get update -y && \
 
 # copy game files
 COPY --from=base /tshock/ /tshock/
-# Copy the plugin files to a place that bootstrap can copy them to the plugins folder at runtime
-COPY --from=base /tshock/ServerPlugins/ /plugins
+# Keep a copy of the bundled plugins outside of any volume for bootstrap to restore at runtime
+COPY --from=base /tshock/ServerPlugins/ /tshock/bundled-plugins/
 
 # Set working directory to server
 WORKDIR /tshock

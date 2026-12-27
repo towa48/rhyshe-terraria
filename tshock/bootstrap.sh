@@ -2,11 +2,15 @@
 
 echo "\nBootstrap:\nworld_file_name=$WORLD_FILENAME\nconfigpath=$CONFIGPATH\nlogpath=$LOGPATH\n"
 
-# Copy plugins if the folder is empty (like on first run)
-if [ -z "$(ls -A /tshock/ServerPlugins)" ]; then
-  echo "Copying plugins..."
-  cp /plugins/* /tshock/ServerPlugins
+# User plugins mounted at /plugins
+if [ -d /plugins ]; then
+  echo "Copying user plugins..."
+  cp -rf /plugins/. /tshock/ServerPlugins/ || exit 1
 fi
+
+# Copied last: bundled TShock files must match the server version in the image
+echo "Updating bundled plugins..."
+cp -f /tshock/bundled-plugins/* /tshock/ServerPlugins/ || exit 1
 
 if [ $(jq -r '.Settings.StorageType' $CONFIGPATH/config.json) = "mysql" ]; then
   DATABASE_SERVER=$(jq -r '.Settings.MySqlHost' $CONFIGPATH/config.json | cut -f1 -d':')
