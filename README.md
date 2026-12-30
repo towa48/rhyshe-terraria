@@ -19,7 +19,7 @@ mkdir -p $HOME/terraria/world
 For the first run you will need to generate a new world with a size where: _1=Small, 2=Medium, 3=Large_
 
 ```bash
-sudo docker run -it -p 7777:7777 --rm -v $HOME/terraria/world:/root/.local/share/Terraria/Worlds ryshe/terraria:latest -world /root/.local/share/Terraria/Worlds/<world_name_here>.wld -autocreate <world_size_number_here>
+sudo docker run -it -p 7777:7777/tcp -p 7777:7777/udp --rm -v $HOME/terraria/world:/root/.local/share/Terraria/Worlds ryshe/terraria:latest -world /root/.local/share/Terraria/Worlds/<world_name_here>.wld -autocreate <world_size_number_here>
 ```
 
 **Note:** If you close the the terminal, the server will stop running.  You will need to restart with a preexisting world. It may
@@ -28,13 +28,13 @@ be worth while to close after creation anyway to update the initial `config.json
 To create a world with a few more initial options, you can do so in an interactive mode.
 
 ```bash
-sudo docker run -it -p 7777:7777 --rm -v $HOME/terraria/world:/root/.local/share/Terraria/Worlds ryshe/terraria:latest
+sudo docker run -it -p 7777:7777/tcp -p 7777:7777/udp --rm -v $HOME/terraria/world:/root/.local/share/Terraria/Worlds ryshe/terraria:latest
 ```
 
 ### To start with a preexisting world
 
 ```bash
-sudo docker run -d --rm -p 7777:7777 -v $HOME/terraria/world:/root/.local/share/Terraria/Worlds --name="terraria" -e WORLD_FILENAME=<.wld world_filename_here> ryshe/terraria:latest
+sudo docker run -d --rm -p 7777:7777/tcp -p 7777:7777/udp -v $HOME/terraria/world:/root/.local/share/Terraria/Worlds --name="terraria" -e WORLD_FILENAME=<.wld world_filename_here> ryshe/terraria:latest
 ```
 
 **Note:** This command is designed to run in the background, and it is safe to close the terminal window.
@@ -118,7 +118,7 @@ the server's config file.  You may wish to add the config file for many reasons,
 add a password to your server.
 
 ```bash
-docker run -it --rm -p 7777:7777 -v $HOME/terraria/world:/root/.local/share/Terraria/Worlds ryshe/terraria:latest
+docker run -it --rm -p 7777:7777/tcp -p 7777:7777/udp -v $HOME/terraria/world:/root/.local/share/Terraria/Worlds ryshe/terraria:latest
 ```
 
 Let's break down this command:
@@ -128,7 +128,7 @@ Let's break down this command:
 | `docker run` | tells linux to run a docker image |
 | `-it` | run interactively and output the text to terminal |
 | `--rm` | remove docker container when the container stops or fails |
-| `-p 7777:7777` | exposes terraria port &lt;host machine side>:&lt;container side> |
+| `-p 7777:7777/tcp -p 7777:7777/udp` | exposes the Terraria TCP and UDP ports &lt;host machine side>:&lt;container side> |
 | `-v $HOME/terraria/world:/root/.local/share/Terraria/Worlds` | maps a folder on the host machine into the container for saving the .wld file.  This does not have to be `$HOME/terraria/world`.  Anything left of the `:` is host machine directory |
 | `ryshe/terraria` | the name of the image. This could be your image if you build from source |
 | `:latest` | the tag, which defaults to `latest` if not specified.  `latest` is the most recently published container |
@@ -141,7 +141,7 @@ Let's break down this command:
 After a world has been generated, you may want to load directly into it.
 
 ```bash
-docker run -d --rm -p 7777:7777 -v $HOME/terraria/world:/root/.local/share/Terraria/Worlds ryshe/terraria:latest -world /root/.local/share/Terraria/Worlds/<world_filename_here>.wld
+docker run -d --rm -p 7777:7777/tcp -p 7777:7777/udp -v $HOME/terraria/world:/root/.local/share/Terraria/Worlds ryshe/terraria:latest -world /root/.local/share/Terraria/Worlds/<world_filename_here>.wld
 ```
 
 Let's break down the command:
@@ -176,7 +176,8 @@ services:
       - WORLD_FILENAME=world.wld
       - CONFIGPATH=config.json
     ports:
-      - 7777:7777
+      - "7777:7777/tcp"
+      - "7777:7777/udp"
     volumes:
       - <world-dir-location>:/root/.local/share/Terraria/Worlds
     restart: unless-stopped
